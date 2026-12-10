@@ -15,6 +15,7 @@ dependencies:
   - scipy
   - tqdm
   - gymnasium
+  - imageio
   - mujoco
   - stable-baselines3
   - tensorboard
