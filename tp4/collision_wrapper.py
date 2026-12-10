@@ -10,7 +10,10 @@ class CollisionWrapper:
         self.rdata  = self.rmodel.createData()
         self.gmodel = self.robot.gmodel
         self.gdata  = self.gmodel.createData()
-        self.gdata.collisionRequests.enable_contact = True
+        # collisionRequests is a vector (one request per collision pair):
+        # the flag must be set on each request, not on the vector.
+        for req in self.gdata.collisionRequests:
+            req.enable_contact = True
 
 
     def computeCollisions(self,q,vq=None):
@@ -68,13 +71,13 @@ class CollisionWrapper:
 
         a1 = self.rdata.a[joint1]
         a2 = self.rdata.a[joint2]
-        a = (cMj1 * a1 - cMj2 * a2).linear[2]
+        a = (cMj1.act(a1) - cMj2.act(a2)).linear[2]
         return a
         
     def getCollisionJacobian(self,collisions=None):
         '''From a collision list, return the Jacobian corresponding to the normal direction.  '''
         if collisions is None: collisions = self.getCollisionList()
-        if len(collisions)==0: return np.ndarray([0,self.rmodel.nv])
+        if len(collisions)==0: return np.zeros([0,self.rmodel.nv])
         J = np.vstack([ self._getCollisionJacobian(c,r) for (i,c,r) in collisions ])
         return J
 
@@ -110,12 +113,12 @@ class CollisionWrapper:
         if ncollisions == self.ncollisions: return
         elif ncollisions<self.ncollisions: # Remove patches
             for i in range(ncollisions,self.ncollisions):
-                viz[self.patchName % (i,'a')].delete()
-                viz[self.patchName % (i,'b')].delete()
+                self.viz[self.patchName % (i,'a')].delete()
+                self.viz[self.patchName % (i,'b')].delete()
         else:
             for i in range(self.ncollisions,ncollisions):
-                viz.addCylinder( self.patchName % (i,'a') , .0005,.005,"red") 
-                #viz.addCylinder( self.patchName % (i,'b') , .0005,.05,"red") 
+                self.viz.addCylinder( self.patchName % (i,'a') , .0005,.005,"red")
+                #self.viz.addCylinder( self.patchName % (i,'b') , .0005,.05,"red") 
         
         self.ncollisions = ncollisions
 
@@ -125,7 +128,7 @@ class CollisionWrapper:
         contact normal. 
         
         @param ipatchf: use patch named "world/contact_%d" % contactRef.
-        @param contact: the contact object, taken from Pinocchio (HPP-FCL) e.g.
+        @param contact: the contact object, taken from Pinocchio (Coal) e.g.
         geomModel.collisionResults[0].geContact(0).
         '''
         name = self.patchName % (ipatch, 'a')
@@ -142,57 +145,3 @@ class CollisionWrapper:
         self.createDisplayPatchs(len(collisions))
         for ic,[i,c,r] in enumerate(collisions):
             self.displayContact(ic,r.getContact(0))
-
-
-if __name__ == "__main__":
-    from utils.meshcat_viewer_wrapper import MeshcatVisualizer
-    from tp4.robot_hand import RobotHand
-    import time
-    import numpy as np
-    from numpy import cos,sin
-    np.random.seed(3)
-    
-    robot = RobotHand()
-
-    viz = MeshcatVisualizer(robot,url='classical')
-
-    q = robot.q0.copy()
-    q[0]=.5
-    q[2:4]=1.7648
-    viz.display(q)
-
-    col = CollisionWrapper(robot,viz)
-    col.initDisplay()
-    col.createDisplayPatchs(1)
-    col.computeCollisions(q)
-    cols = col.getCollisionList()
-
-    ci=cols[0][2]     
-    col.displayContact(0,ci.getContact(0))   
-
-    ### Try to find a random contact
-    if 0:
-        q = robot.q0.copy()
-        vq = np.random.rand(robot.model.nv)*2-1
-        for i in range(10000):
-            q+=vq*1e-3
-            col.computeCollisions(q)
-            cols = col.getCollisionList() 
-            if len(cols)>0: break
-            if not i % 20: viz.display(q)
-            
-        viz.display(q)
-    
-        col.displayCollisions()
-        p = cols[0][1]
-        ci = cols[0][2].getContact(0)
-        
-        import pickle
-        with open('/tmp/bug.pickle', 'wb') as file:
-            pickle.dump([ col.gdata.oMg[11],
-                          col.gdata.oMg[3],
-                          #col.gmodel.geometryObjects[11].geometry,
-            ] , file)
-
-    dist=col.getCollisionDistances()
-    J = col.getCollisionJacobian()
