@@ -1,3 +1,0 @@
-# Optimize cost with equality and inequality constraints in CLSQ
-xopt_clsq = fmin_slsqp(cost, [-1.0, 1.0], f_eqcons=constraint_eq, f_ieqcons=constraint_ineq, iprint=2, full_output=1)
-print('\n *** Xopt in c-lsq = %s \n\n\n\n' % str(xopt_clsq))
