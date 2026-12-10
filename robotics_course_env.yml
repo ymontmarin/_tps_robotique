@@ -1,27 +1,21 @@
 name: robotics_course
 channels:
   - conda-forge
-  - defaults
 dependencies:
-  - python=3.10
+  - python=3.12
   - numpy
-  - pinocchio
+  - pinocchio=4.1.0
+  - coal
   - meshcat-python
   - example-robot-data
+  - example-robot-data-loaders
   - jupyterlab
   - ipywidgets
   - matplotlib
   - scipy
-  - quadprog
-  - crocoddyl
-  - keras
-  - tensorflow
-  - gym
   - tqdm
   - gymnasium
-  - imageio
-  - mujoco=2.3.7
-  - rich
+  - mujoco
   - stable-baselines3
   - tensorboard
   - pip
