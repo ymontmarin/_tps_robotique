@@ -1,8 +1,0 @@
-while True:
-    res=optimize()
-    q=res[0]
-    viz.display(q)
-    if res[4]=='Optimization terminated successfully' and res[1]<1e-6:
-        print('Finally successful!')
-        break
-    print("Failed ... let's try again! ")

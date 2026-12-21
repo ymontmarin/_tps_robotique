@@ -4,6 +4,23 @@ This repository contains the exercices for the robotics class at XXXX, 20YY.
 The exercices are organized by notebook. Each notebook corresponds to one chapter of the class.
 The notebooks are in Python and based on the software [Pinocchio](https://github.com/stack-of-tasks/pinocchio).
 
+## Content
+
+Version 0.2.0, based on Pinocchio 4.1.
+
+| Notebook | Topic |
+|---|---|
+| `0_introduction_to_numerical_robotics` | First steps with Pinocchio: collision-free reaching by optimization |
+| `1_geometry` | Forward and inverse geometry: 2D robot by hand, 3D, floating and parallel robots |
+| `2_differential_IK` | Jacobians and differential inverse kinematics, multi-task control |
+| `3_simulation` | Contact simulation: PGS and CCP solvers |
+| `4_RRT` | Sampling-based motion planning: RRT, Bi-RRT |
+| `5_optim_and_ocp` | Optimization and optimal control: shooting, adjoint, iLQR, MPC |
+| `6_reinforcement_learning` | Reinforcement learning with PPO |
+| `A_pinocchio_cheat_notebook`, `B_quaternions`, `C_scipy_optimizers` | Appendices |
+
+Each `X_name.ipynb` has a copy `X_name_solutions.ipynb` with the solutions.
+
 ## Getting started
 
 ### Clone this repository

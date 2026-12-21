@@ -1,5 +1,4 @@
 ## TODO
-- Update from 2022 running TPs
 - Clear all output for pushed version
 - Add LQR finite horizon
 - Add GJK-2D
@@ -12,4 +11,4 @@
 rm [0-9]*
 rm -r tp[0-9]*
 ```
-- add tpX folder and X_ notebooks incrementaly.
+- add tpX folder and X_ notebooks incrementally, and the X_*_solutions notebooks after each session.
